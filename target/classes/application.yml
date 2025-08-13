@@ -1,0 +1,28 @@
+server:
+  port: 9191
+
+spring:
+  application:
+    name: customer-information-service
+
+  config:
+    import: configserver:${CONFIG_SERVER_BASE_URL:http://config.172.20.136.101.sslip.io}
+
+  jpa :
+    hibernate :
+      ddl-auto : update
+    show-sql : true
+    properties :
+      hibernate :
+        format_sql : true
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/customer_information_db}?createDatabaseIfNotExist=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:mysql}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+rabbitmq:
+  create-resource-queue: create-customer-information-resource-queue
+  delete-resource-queue: delete-customer-information-resource-queue
+  change-resource-status-queue: change-customer-information-resource-status-queue
